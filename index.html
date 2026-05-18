@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>АтомСтрой - информационный портал</title>
+  <!-- Favicon — иконка во вкладке браузера -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230054A6'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3E⚛%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230054A6'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='white' font-family='Arial'%3E⚛%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      color: #1a2a3a;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ПАРТИКЛЫ НА ЗАДНЕМ СЛОЕ */
+    .particles-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle-bg {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    header, .page, footer {
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes floatParticleBg {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.4;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translateY(-20vh) translateX(80px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ========== АНИМАЦИИ ========== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes fadeInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.02);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    /* Применение анимаций к элементам */
+    .hero, .stats-grid, h2, .timeline, .accordion, .two-columns {
+      animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+
+    .stats-grid .stat-card {
+      animation: scaleIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      opacity: 0;
+    }
+
+    .stats-grid .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stats-grid .stat-card:nth-child(2) { animation-delay: 0.1s; }
+    .stats-grid .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stats-grid .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+    .timeline-step {
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+    .timeline-step:nth-child(1) { animation-delay: 0.05s; }
+    .timeline-step:nth-child(2) { animation-delay: 0.1s; }
+    .timeline-step:nth-child(3) { animation-delay: 0.15s; }
+    .timeline-step:nth-child(4) { animation-delay: 0.2s; }
+
+    .accordion-item {
+      animation: fadeInLeft 0.4s ease forwards;
+      opacity: 0;
+    }
+    .accordion-item:nth-child(1) { animation-delay: 0.05s; }
+    .accordion-item:nth-child(2) { animation-delay: 0.1s; }
+    .accordion-item:nth-child(3) { animation-delay: 0.15s; }
+    .accordion-item:nth-child(4) { animation-delay: 0.2s; }
+
+    /* Анимация для карточек статей и проектов */
+    .article-card, .project-tile, .video-card {
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      animation: scaleIn 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .article-card:nth-child(1) { animation-delay: 0.02s; }
+    .article-card:nth-child(2) { animation-delay: 0.04s; }
+    .article-card:nth-child(3) { animation-delay: 0.06s; }
+    .article-card:nth-child(4) { animation-delay: 0.08s; }
+    .article-card:nth-child(5) { animation-delay: 0.1s; }
+    .article-card:nth-child(6) { animation-delay: 0.12s; }
+
+    /* Плавное появление страниц */
+    .page {
+      animation: fadeInUp 0.5s ease;
+    }
+
+    /* Пульсация для кнопок при наведении */
+    .btn-primary, .btn-outline {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .btn-primary:hover, .btn-outline:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,84,166,0.2);
+    }
+
+    /* Плавное появление изображений */
+    .article-image, .carousel-image, .video-preview {
+      transition: all 0.5s ease;
+    }
+
+    .article-card:hover .article-image {
+      transform: scale(1.02);
+    }
+
+    .video-card:hover .video-preview {
+      transform: scale(1.02);
+    }
+
+    /* Анимация загрузки для видео */
+    .play-overlay {
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Анимация для прогресс-баров */
+    .progress-fill {
+      transition: width 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Плавное появление модального окна */
+    .modal-content, .video-modal-content {
+      animation: scaleIn 0.3s ease;
+    }
+
+    /* Сетка статей и видео — гибкая */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin: 30px 0;
+    }
+
+    @media (max-width: 1100px) {
+      .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .articles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Сетка проектов — 2x2 на десктопе */
+    .projects-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 30px 0;
+    }
+
+    @media (max-width: 700px) {
+      .projects-tiles {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    :root {
+      --primary: #0054A6;
+      --primary-dark: #003d7a;
+      --primary-light: #e8f0fe;
+      --dark: #1e2a3a;
+      --gray: #5a6e7c;
+      --light-gray: #f0f2f5;
+      --white: #ffffff;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .logo i {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      color: var(--dark);
+      transition: color 0.2s;
+      cursor: pointer;
+      padding: 8px 0;
+      font-size: 0.95rem;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .btn-primary, .btn-outline {
+      background: white;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary:hover, .btn-outline:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--dark);
+      padding: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      .header-inner {
+        padding: 0 16px;
+      }
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-bottom: 1px solid #e2e8f0;
+        z-index: 200;
+      }
+      nav ul.active {
+        display: flex;
+      }
+      nav ul li a {
+        display: block;
+        padding: 12px;
+        font-size: 1rem;
+      }
+    }
+
+    .page {
+      display: none;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 20px;
+      min-height: calc(100vh - 140px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .hero {
+      background: linear-gradient(90deg, rgba(0,84,166,0.85) 0%, rgba(0,84,166,0.7) 50%, rgba(0,84,166,0.85) 100%), url('/photos/hero-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      padding: clamp(32px, 6vw, 60px) clamp(20px, 5vw, 60px);
+      text-align: center;
+      color: white;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      opacity: 0.92;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero-buttons {
+      margin-top: 28px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 20px 16px;
+      border-radius: 16px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .article-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border-color: var(--primary);
+    }
+
+    .article-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: var(--primary-light);
+    }
+
+    .article-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--primary);
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .article-content {
+      padding: 20px;
+    }
+
+    .article-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+
+    .article-excerpt {
+      color: var(--gray);
+      line-height: 1.5;
+      font-size: 0.9rem;
+    }
+
+    .accordion {
+      max-width: 100%;
+      margin: 30px 0;
+    }
+
+    .accordion-item {
+      background: var(--white);
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .accordion-question {
+      padding: 18px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--dark);
+      background: var(--white);
+      transition: background 0.2s;
+      font-size: 1rem;
+    }
+
+    .accordion-question:hover {
+      background: var(--primary-light);
+    }
+
+    .accordion-question i {
+      transition: transform 0.3s;
+      color: var(--primary);
+    }
+
+    .accordion-item.active .accordion-question i {
+      transform: rotate(180deg);
+    }
+
+    .accordion-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      background: var(--white);
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .accordion-item.active .accordion-answer {
+      padding: 0 20px 18px 20px;
+      max-height: 300px;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .timeline-step {
+      flex: 1;
+      min-width: 160px;
+      background: var(--white);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .timeline-year {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .text-block {
+      background: var(--light-gray);
+      padding: 24px;
+      border-radius: 16px;
+      margin: 20px 0;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 768px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .project-tile {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .project-tile:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .project-icon {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    .article-detail {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .article-detail-image {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: contain;
+      border-radius: 16px;
+      margin: 20px 0;
+      background: linear-gradient(135deg, #0054A6, #003d7a);
+    }
+
+    .article-detail-content {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .article-detail-content p {
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .carousel-container {
+      margin: 30px 0;
+    }
+
+    .swiper {
+      padding: 10px 0;
+    }
+
+    .swiper-slide {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .carousel-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--primary-light);
+    }
+
+    .carousel-content {
+      padding: 16px;
+    }
+
+    .video-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      border-color: var(--primary);
+    }
+
+    .video-preview {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(0,84,166,0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .play-overlay i {
+      font-size: 1.8rem;
+      color: white;
+      margin-left: 4px;
+    }
+
+    .video-card:hover .play-overlay {
+      background: var(--primary);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 1001;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-modal.active {
+      display: flex;
+    }
+
+    .video-modal-content {
+      background: #000;
+      max-width: 900px;
+      width: 90%;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: white;
+      z-index: 10;
+      background: rgba(0,0,0,0.5);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-modal-close:hover {
+      background: rgba(0,0,0,0.8);
+    }
+
+    video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      padding: 32px 0 20px;
+      margin-top: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+    }
+
+    .footer-section h4 {
+      color: white;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+
+    .footer-section p {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+
+    .footer-section a {
+      color: #cbd5e1;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-section a:hover {
+      color: white;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--white);
+      max-width: 500px;
+      width: 90%;
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .hero-buttons .btn-primary,
+      .hero-buttons .btn-outline {
+        width: 100%;
+        text-align: center;
+      }
+      .timeline {
+        flex-direction: column;
+      }
+      .timeline-step {
+        min-width: auto;
+      }
+      .accordion-question {
+        padding: 14px 16px;
+        font-size: 0.95rem;
+      }
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+      .play-overlay {
+        width: 45px;
+        height: 45px;
+      }
+      .play-overlay i {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        border-radius: 16px;
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles-background" id="particles-bg"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="navigateTo('home')"><i class="fas fa-atom"></i><span>АтомСтрой</span></div>
+      <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+      <nav id="nav-menu">
+        <ul>
+          <li><a onclick="navigateTo('home')" data-page="home">Главная</a></li>
+          <li><a onclick="navigateTo('projects')" data-page="projects">Проекты</a></li>
+          <li><a onclick="navigateTo('technology')" data-page="technology">Технологии</a></li>
+          <li><a onclick="navigateTo('media')" data-page="media">Медиа</a></li>
+          <li><a onclick="navigateTo('articles')" data-page="articles">Статьи</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <h1>Атомная энергетика России</h1>
+      <p>Строительство энергоблоков поколения 3+ с реакторами ВВЭР-1200 и ВВЭР-ТОИ. От первого бетона до энергопуска 6-7 лет.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="navigateTo('projects')">Строящиеся проекты</button>
+        <button class="btn-outline" onclick="navigateTo('articles')">Читать статьи</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number">6-7 лет</div><div>Срок строительства</div><div style="font-size:0.75rem;">от бетона до пуска</div></div>
+      <div class="stat-card"><div class="stat-number">60+ лет</div><div>Срок службы</div><div style="font-size:0.75rem;">с продлением до 80 лет</div></div>
+      <div class="stat-card"><div class="stat-number">8</div><div>Строящихся блоков</div><div style="font-size:0.75rem;">на 4 площадках РФ</div></div>
+      <div class="stat-card"><div class="stat-number">1200 МВт</div><div>Мощность блока</div><div style="font-size:0.75rem;">ВВЭР-1200/ТОИ</div></div>
+    </div>
+
+    <h2>Развитие атомной отрасли</h2>
+    <div class="text-block">
+      <p>Россия является мировым лидером в атомном строительстве. На сегодняшний день Росатом сооружает 22 энергоблока в 7 странах мира. Внутри страны программа развития атомной генерации предусматривает строительство 8 новых энергоблоков до 2030 года и ещё 8 блоков до 2035 года. Технологии поколения 3+ с пассивными системами безопасности стали мировым стандартом, который гарантирует надёжную и безопасную работу станций на протяжении всего жизненного цикла.</p>
+      <p style="margin-top: 16px;">Ключевые преимущества российских проектов: полный цикл производства оборудования (от проектирования до поставки), высокий уровень локализации, экспортный потенциал. Более 20 лет Росатом удерживает первое место в мире по портфелю зарубежных заказов.</p>
+    </div>
+
+    <h2>План ввода мощностей</h2>
+    <div class="timeline">
+      <div class="timeline-step"><div class="timeline-year">2025</div><div>Курская АЭС-2</div><div style="font-size:0.8rem;">блок №1</div></div>
+      <div class="timeline-step"><div class="timeline-year">2026</div><div>ЛАЭС-2</div><div style="font-size:0.8rem;">блок №3</div></div>
+      <div class="timeline-step"><div class="timeline-year">2028</div><div>Смоленская АЭС-2</div><div style="font-size:0.8rem;">блок №1</div></div>
+      <div class="timeline-step"><div class="timeline-year">2030-35</div><div>8 новых блоков</div><div style="font-size:0.8rem;">по всей России</div></div>
+    </div>
+
+    <h2>Часто задаваемые вопросы</h2>
+    <div class="accordion" id="faq-accordion">
+      <div class="accordion-item">
+        <div class="accordion-question">Безопасно ли жить рядом с АЭС? <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-answer">Да, полностью безопасно. Радиационный фон в зоне наблюдения АЭС находится в пределах естественных значений (0,05-0,10 мкЗв/ч). Система АСКРО контролирует обстановку круглосуточно, данные обновляются каждые 15 минут и публикуются в открытом доступе. За 70 лет работы атомных станций в России не было зафиксировано ни одного случая превышения допустимых норм в зоне проживания населения.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-question">Как утилизируется отработавшее топливо? <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-answer">Отработавшее ядерное топливо (ОЯТ) хранится в пристанционных бассейнах выдержки в течение 3-5 лет, затем отправляется на переработку на специализированные предприятия. В рамках проекта "Прорыв" развиваются технологии замкнутого ядерного цикла, позволяющие повторно использовать переработанное топливо, что значительно сокращает количество радиоактивных отходов.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-question">Какие системы защиты от аварий есть на новых блоках? <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-answer">Энергоблоки поколения 3+ оснащены пассивными системами безопасности, работающими без электричества и действий оператора до 72 часов: гидроёмкости системы аварийного охлаждения зоны (работают самотеком), система пассивного отвода тепла от гермооболочки (естественная циркуляция воздуха), ловушка расплава массой 750 тонн, двойная гермооболочка, выдерживающая падение самолёта и землетрясение до 8 баллов.</div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-question">Влияет ли АЭС на экологию и здоровье? <i class="fas fa-chevron-down"></i></div>
+        <div class="accordion-answer">АЭС является самым экологичным источником энергии. При работе не выделяются парниковые газы, оксиды азота и серы. Медицинская статистика не выявляет повышенной заболеваемости в городах-спутниках АЭС, а продолжительность жизни там часто выше среднего по региону благодаря развитой социальной инфраструктуре и высокому уровню медицины.</div>
+      </div>
+    </div>
+
+    <div class="two-columns">
+      <div class="text-block"><h3><i class="fas fa-shield-alt" style="margin-right: 8px;"></i> Безопасность</h3><p>Энергоблоки поколения 3+ оснащены пассивными системами безопасности, работающими без электропитания до 72 часов. Ловушка расплава предотвращает выход радиоактивных материалов. Двойная гермооболочка выдерживает падение самолёта. Эти решения делают ВВЭР-1200 одним из самых безопасных реакторов в мире.</p></div>
+      <div class="text-block"><h3><i class="fas fa-chart-line" style="margin-right: 8px;"></i> Экономика</h3><p>Один энергоблок ВВЭР-1200 обеспечивает электроэнергией город с населением более 2 миллионов человек. Коэффициент использования установленной мощности достигает 90%. Срок окупаемости 15-20 лет, а срок службы — 60 лет с возможностью продления до 80 лет.</p></div>
+    </div>
+  </div>
+
+  <div id="page-projects" class="page">
+    <h2>Строящиеся проекты атомной генерации</h2>
+    <div class="projects-tiles" id="all-projects"></div>
+    <h2>Фотогалерея строек</h2>
+    <div class="carousel-container">
+      <div class="swiper projectSwiper">
+        <div class="swiper-wrapper" id="projects-swiper-wrapper"></div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-technology" class="page">
+    <h2>Технологии поколения 3+</h2>
+    <div class="articles-grid" id="tech-grid"></div>
+    <h2>Устройство реактора ВВЭР-1200</h2>
+    <div class="text-block"><p>Реактор ВВЭР-1200 (водо-водяной энергетический реактор) является эволюцией серии ВВЭР и представляет собой корпусной реактор с водой под давлением. Активная зона содержит 163 тепловыделяющие сборки ТВС-2М с уран-диоксидным топливом. Управление цепной реакцией осуществляется с помощью стержней системы управления и защиты (СУЗ), а также борной кислотой, растворённой в теплоносителе первого контура. Тепловая мощность реактора 3200 МВт, электрическая 1200 МВт. КПД блока достигает 36,5%, что на 3% выше по сравнению с ВВЭР-1000.</p><p>Топливная кампания увеличена до 18 месяцев, выгорание топлива достигает 55 МВт·сут/кг. Применяется топливо ТВС-2М с профилированием по высоте для более равномерного энерговыделения. Корпус реактора изготовлен из стали 15Х2НМФА-А, рассчитан на давление 16 МПа и температуру 320°C. Проектный срок службы реактора — 60 лет с возможностью продления до 80 лет.</p></div>
+    <h2>Пассивные системы безопасности</h2>
+    <div class="two-columns"><div><h4>Гидроёмкости САОЗ</h4><p>Четыре гидроёмкости системы аварийного охлаждения зоны содержат раствор борной кислоты под давлением азота. При снижении давления в первом контуре ниже заданного уровня клапаны открываются и раствор подаётся в активную зону самотеком, без насосов, что гарантирует охлаждение даже при полном обесточивании станции.</p><h4>Пассивный отвод тепла (СПОТ)</h4><p>Система пассивного отвода тепла от гермооболочки использует спиральные теплообменники, расположенные внутри гермооболочки. При повышении давления и температуры внутри гермооболочки воздух начинает циркулировать естественным путём, отводя тепло в атмосферу. Система не требует электропитания и может работать неограниченно долго.</p></div><div><h4>Ловушка расплава (УЛР)</h4><p>Устройство локализации расплава массой 750 тонн установлено под корпусом реактора. В случае тяжёлой аварии с расплавлением активной зоны, кориум температурой до 2800°C вытекает из повреждённого корпуса и попадает в ловушку, где смешивается со специальным жертвенным материалом (оксидами железа, алюминия и гадолиния), что снижает температуру и обеспечивает застывание расплава. Российская разработка не имеет аналогов в мире.</p><h4>Пассивные рекомбинаторы водорода</h4><p>Рекомбинаторы без участия электричества и движущихся частей каталитически сжигают водород, который может выделяться при авариях, предотвращая взрывоопасную концентрацию внутри гермооболочки. Более 40 рекомбинаторов размещены внутри гермооболочки для полного покрытия объёма.</p></div></div>
+  </div>
+
+  <div id="page-media" class="page">
+    <h2>Видео об устройстве АЭС</h2>
+    <div class="articles-grid" id="videos-grid"></div>
+    <h2 style="margin-top: 40px;">Фотогалерея</h2>
+    <div class="carousel-container">
+      <div class="swiper mediaSwiper">
+        <div class="swiper-wrapper" id="media-swiper-wrapper"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-articles" class="page">
+    <h2>Статьи об атомной энергетике</h2>
+    <div class="articles-grid" id="articles-list"></div>
+  </div>
+
+  <div id="page-article-detail" class="page">
+    <div class="article-detail">
+      <div class="back-button" onclick="navigateTo('articles')"><i class="fas fa-arrow-left"></i> Назад к статьям</div>
+      <h1 id="detail-title"></h1>
+      <img id="detail-image" class="article-detail-image" src="" alt="" onerror="this.style.display='none'">
+      <div id="detail-content" class="article-detail-content"></div>
+    </div>
+  </div>
+
+  <div class="video-modal" id="video-modal">
+    <div class="video-modal-content">
+      <div class="video-modal-close" onclick="closeVideoModal()">&times;</div>
+      <video id="video-player" controls>
+        <source id="video-source" src="" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+      </video>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section"><h4><i class="fas fa-atom"></i> АтомСтрой</h4><p>Развитие атомной энергетики России. Строительство энергоблоков поколения 3+.</p></div>
+      <div class="footer-section"><h4>Навигация</h4><p><a onclick="navigateTo('home')">Главная</a></p><p><a onclick="navigateTo('projects')">Проекты</a></p><p><a onclick="navigateTo('technology')">Технологии</a></p><p><a onclick="navigateTo('media')">Медиа</a></p><p><a onclick="navigateTo('articles')">Статьи</a></p></div>
+      <div class="footer-section"><h4>Контакты</h4><p><i class="fas fa-phone"></i> +7 906 675 17 93</p><p><i class="fas fa-envelope"></i> velsafonov@yandex.ru</p></div>
+    </div>
+    <div style="text-align: center; padding-top: 28px; border-top: 1px solid #334155; margin-top: 28px;"><p>© 2026 АтомСтрой — информация о строительстве новых энергоблоков</p></div>
+  </footer>
+
+  <div class="modal" id="modal"><div class="modal-content"><span class="modal-close" onclick="closeModal()">&times;</span><h3 id="modal-title"></h3><p id="modal-text" style="margin-top: 16px; line-height: 1.6;"></p><button class="btn-primary" onclick="closeModal()" style="margin-top: 20px;">Закрыть</button></div></div>
+
+  <script>
+    function createBackgroundParticles() {
+      const container = document.getElementById('particles-bg');
+      if (!container) return;
+
+      const particleCount = 55;
+      const colors = [
+        'rgba(0, 84, 166, 0.1)', 'rgba(0, 84, 166, 0.15)', 'rgba(0, 61, 122, 0.12)',
+        'rgba(0, 45, 90, 0.1)', 'rgba(56, 132, 201, 0.08)'
+      ];
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle-bg');
+        const size = Math.random() * 7 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.animation = `floatParticleBg ${Math.random() * 15 + 12}s linear infinite`;
+        particle.style.animationDelay = Math.random() * 25 + 's';
+        container.appendChild(particle);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', createBackgroundParticles);
+    } else {
+      createBackgroundParticles();
+    }
+
+    const PHOTO_PATH = '/photos/';
+
+    const videosData = [
+      { id: 1, title: "Как работает реактор", videoFile: "reactor-video.mp4", previewFile: "reactor-video-preview.jpg" },
+      { id: 2, title: "Машинный цех и турбина", videoFile: "turbine-video.mp4", previewFile: "turbine-video-preview.jpg" },
+      { id: 3, title: "Градирни", videoFile: "cooling-video.mp4", previewFile: "cooling-video-preview.jpg" },
+      { id: 4, title: "Жизнь в Атом-граде", videoFile: "novoronezh-video.mp4", previewFile: "novoronezh-video-preview.jpg" }
+    ];
+
+    const fullArticles = [
+      { id: 1, title: "Реакторы ВВЭР-1200: эволюция безопасности", excerpt: "ВВЭР-1200 это эволюция реакторной технологии, вобравшая лучшие решения предыдущих поколений.", image: "reactor-cover.jpg", badge: "Технологии", content: "<p>ВВЭР-1200 является флагманским проектом российского атомного машиностроения. Реактор представляет собой корпусной реактор с водой под давлением. Тепловая мощность реактора 3200 МВт, электрическая 1200 МВт. КПД блока достигает 36,5%.</p><p>Ключевое отличие внедрение пассивных систем безопасности, которые не требуют электроснабжения в течение 72 часов после аварии. Активная зона содержит 163 тепловыделяющие сборки. Проектный срок службы реактора 60 лет с возможностью продления.</p>" },
+      { id: 2, title: "Ловушка расплава: устройство безопасности", excerpt: "Ловушка расплава инженерное сооружение массой 750 тонн для локализации расплава активной зоны.", image: "trap-cover.jpg", badge: "Безопасность", content: "<p>Устройство локализации расплава массой 750 тонн установлено под корпусом реактора. В случае аварии с расплавлением активной зоны, кориум температурой до 2800°C попадает в ловушку, где смешивается с жертвенным материалом и охлаждается. Ловушка успешно прошла натурные испытания. Аналогов в мире не существует.</p>" },
+      { id: 3, title: "Жизнь рядом с АЭС: мифы и реальность", excerpt: "Медицинская статистика опровергает страхи о вреде атомных станций для здоровья жителей.", image: "city-cover.jpg", badge: "Общество", content: "<p>В России действуют 11 атомных электростанций, вокруг которых выросли города. Уровень заболеваемости в этих городах не отличается от среднего по региону. Радиационный фон в пределах естественных значений (0,05-0,10 мкЗв/ч). Система АСКРО работает круглосуточно. Города-спутники АЭС входят в число самых благоустроенных.</p>" },
+      { id: 4, title: "Экологический мониторинг вокруг АЭС", excerpt: "Система АСКРО и лаборатории ежедневно проверяют воду, воздух и почву. Результаты в норме.", image: "ecology-cover.jpg", badge: "Экология", content: "<p>АСКРО действует на всех АЭС. Стационарные датчики в зоне наблюдения до 30 км. Проверяются пробы воды, почвы, воздуха, сельхозпродукции. За 70 лет ни одна проба не показала превышений. Пар из градирен не радиоактивен это чистый дистиллят.</p>" },
+      { id: 5, title: "Здоровье населения в городах у АЭС", excerpt: "Люди в городах-спутниках АЭС живут дольше и меньше болеют. Данные статистики.", image: "health-cover.jpg", badge: "Медицина", content: "<p>Исследования охватили 8 городов с населением более 500 тыс. человек. Статистически значимых различий по заболеваемости не выявлено. В городах Курчатов, Десногорск отмечены лучшие показатели рождаемости. Нет связи между проживанием у АЭС и риском онкологии.</p>" },
+      { id: 6, title: "Социальная инфраструктура городов-спутников", excerpt: "Новые школы, стадионы, парки и дороги благодаря Росатому. Инвестиции в развитие.", image: "social-cover.jpg", badge: "Социум", content: "<p>Построено 14 новых школ, 8 детских садов, 5 спорткомплексов, отремонтировано более 200 км дорог. В Сосновом Бору ледовый дворец, в Нововоронеже набережная Дона, в Десногорске новая школа. При станциях работают кафедры вузов.</p>" }
+    ];
+
+    const allProjectsData = [
+      { id: 'kursk', name: "Курская АЭС-2", region: "Курская область, Россия", power: "1255 МВт", status: "Строится", progress: 65, icon: "hard-hat", desc: "Замещающие мощности Курской АЭС. Первые два блока ВВЭР-ТОИ. Пуск первого блока в 2025 году.", image: "kursk-aes.jpg" },
+      { id: 'leningrad', name: "Ленинградская АЭС-2", region: "Ленинградская область, Россия", power: "1200 МВт", status: "Строится", progress: 45, icon: "water", desc: "3-й и 4-й блоки. Вентиляционные градирни высотой 110 метров. Пуск в 2026 году.", image: "leningrad-aes.jpg" },
+      { id: 'novovoronezh', name: "Нововоронежская АЭС-2", region: "Воронежская область, Россия", power: "1200 МВт", status: "В эксплуатации", progress: 100, icon: "bolt", desc: "Первый блок поколения 3+ в России. В эксплуатации с 2017 года.", image: "novovoronezh-aes.jpg" },
+      { id: 'akkuyu', name: "АЭС «Аккую»", region: "Турция", power: "1200 МВт (каждый блок)", status: "Строится", progress: 55, icon: "globe", desc: "Первая АЭС в Турции. Сооружается Росатомом. 4 блока ВВЭР-1200. Пуск первого блока в 2025 году.", image: "akkuyu-aes.jpg" }
+    ];
+
+    const techData = [
+      { title: "Пассивная система отвода тепла", desc: "Работает без электричества, отводит тепло естественной циркуляцией воздуха.", image: "passiv-cooling.jpg" },
+      { title: "Двойная гермооболочка", desc: "Выдерживает падение самолёта и землетрясение до 8 баллов.", image: "double-shell.jpg" },
+      { title: "Микропроцессорная защита", desc: "Три канала управления, исключает единый отказ оборудования.", image: "microprocessor.jpg" },
+      { title: "Ловушка расплава", desc: "Массой 750 тонн, улавливает кориум температурой до 2800°C.", image: "melt-trap.jpg" }
+    ];
+
+    const mediaImages = ['gallery-1.jpg', 'gallery-2.jpg', 'gallery-3.jpg', 'gallery-4.jpg', 'gallery-5.jpeg'];
+
+    function renderArticlesList() {
+      const grid = document.getElementById('articles-list');
+      if (grid) {
+        grid.innerHTML = fullArticles.map(article => `
+          <div class="article-card" onclick="openArticle(${article.id})">
+            <div class="article-image" style="background-image: url('${PHOTO_PATH}${article.image}'); background-size: cover;"><div class="article-badge">${article.badge}</div></div>
+            <div class="article-content"><div class="article-title">${article.title}</div><div class="article-excerpt">${article.excerpt}</div></div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openArticle(id) {
+      const article = fullArticles.find(a => a.id === id);
+      if (article) {
+        document.getElementById('detail-title').textContent = article.title;
+        const img = document.getElementById('detail-image');
+        img.src = `${PHOTO_PATH}${article.image}`;
+        img.style.display = 'block';
+        img.style.objectFit = 'contain';
+        document.getElementById('detail-content').innerHTML = article.content;
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-article-detail').classList.add('active');
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function renderTech() {
+      const grid = document.getElementById('tech-grid');
+      if (grid) {
+        grid.innerHTML = techData.map(tech => `
+          <div class="article-card">
+            <div class="article-image" style="background-image: url('${PHOTO_PATH}${tech.image}'); background-size: cover; background-color: var(--primary-light);"></div>
+            <div class="article-content">
+              <div class="article-title">${tech.title}</div>
+              <div class="article-excerpt">${tech.desc}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAllProjects() {
+      const grid = document.getElementById('all-projects');
+      if (grid) {
+        grid.innerHTML = allProjectsData.map(project => `
+          <div class="project-tile" onclick="showProjectDetail('${project.id}')">
+            <div class="project-icon"><i class="fas fa-${project.icon}"></i></div>
+            <h3>${project.name}</h3>
+            <p>${project.region} | ${project.power}</p>
+            <p style="font-size:0.85rem; margin-top:8px;">${project.desc}</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: ${project.progress}%"></div></div>
+            <div>Готовность: ${project.progress}% | ${project.status}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderProjectsSwiper() {
+      const wrapper = document.getElementById('projects-swiper-wrapper');
+      if (wrapper) {
+        wrapper.innerHTML = allProjectsData.map(project => `
+          <div class="swiper-slide">
+            <div class="carousel-image" style="background-image: url('${PHOTO_PATH}${project.image}'); background-size: cover;"></div>
+            <div class="carousel-content"><h3>${project.name}</h3><p>${project.region} | ${project.power}</p><div class="progress-bar"><div class="progress-fill" style="width: ${project.progress}%"></div></div></div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderMediaSwiper() {
+      const wrapper = document.getElementById('media-swiper-wrapper');
+      if (wrapper) {
+        wrapper.innerHTML = mediaImages.map(img => `
+          <div class="swiper-slide">
+            <div class="carousel-image" style="background-image: url('${PHOTO_PATH}${img}'); background-size: cover; height: 250px;"></div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('videos-grid');
+      if (grid) {
+        grid.innerHTML = videosData.map(video => `
+          <div class="video-card" onclick="openVideo('${video.videoFile}', '${video.title}')">
+            <div class="video-preview" style="background-image: url('${PHOTO_PATH}${video.previewFile}'); background-size: cover;">
+              <div class="play-overlay"><i class="fas fa-play"></i></div>
+            </div>
+            <div class="article-content">
+              <div class="article-title">${video.title}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openVideo(videoFile, title) {
+      const videoPlayer = document.getElementById('video-player');
+      const videoSource = document.getElementById('video-source');
+      videoSource.src = `${PHOTO_PATH}${videoFile}`;
+      videoPlayer.load();
+      document.getElementById('video-modal').classList.add('active');
+    }
+
+    function closeVideoModal() {
+      const videoPlayer = document.getElementById('video-player');
+      videoPlayer.pause();
+      document.getElementById('video-modal').classList.remove('active');
+    }
+
+    function showProjectDetail(projectId) {
+      const project = allProjectsData.find(p => p.id === projectId);
+      if (project) {
+        document.getElementById('modal-title').innerHTML = project.name;
+        document.getElementById('modal-text').innerHTML = `<strong>Регион:</strong> ${project.region}<br><strong>Мощность:</strong> ${project.power}<br><strong>Статус:</strong> ${project.status}<br><strong>Готовность:</strong> ${project.progress}%<br><br>${project.desc}<div class="progress-bar" style="margin-top: 16px;"><div class="progress-fill" style="width: ${project.progress}%"></div></div>`;
+        document.getElementById('modal').classList.add('active');
+      }
+    }
+
+    function navigateTo(pageId) {
+      const pages = {
+        home: document.getElementById('page-home'),
+        projects: document.getElementById('page-projects'),
+        technology: document.getElementById('page-technology'),
+        media: document.getElementById('page-media'),
+        articles: document.getElementById('page-articles'),
+        articleDetail: document.getElementById('page-article-detail')
+      };
+      Object.values(pages).forEach(p => p?.classList.remove('active'));
+      if (pages[pageId]) pages[pageId].classList.add('active');
+      window.location.hash = pageId;
+      window.scrollTo(0, 0);
+      const menu = document.querySelector('#nav-menu ul');
+      if (menu) menu.classList.remove('active');
+    }
+
+    function closeModal() { document.getElementById('modal').classList.remove('active'); }
+
+    function initSwipers() {
+      if (document.querySelector('.projectSwiper')) {
+        new Swiper('.projectSwiper', {
+          slidesPerView: 1, spaceBetween: 16, loop: false,
+          pagination: { el: '.swiper-pagination', clickable: true },
+          navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+          breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+      }
+      if (document.querySelector('.mediaSwiper')) {
+        new Swiper('.mediaSwiper', {
+          slidesPerView: 1, spaceBetween: 16, loop: false,
+          pagination: { el: '.swiper-pagination', clickable: true },
+          breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+      }
+    }
+
+    function handleHash() {
+      const hash = window.location.hash.substring(1);
+      const validPages = ['home', 'projects', 'technology', 'media', 'articles'];
+      if (validPages.includes(hash)) navigateTo(hash);
+      else navigateTo('home');
+    }
+
+    document.getElementById('menu-toggle')?.addEventListener('click', () => {
+      document.querySelector('#nav-menu ul')?.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.accordion-question').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('active');
+      });
+    });
+
+    window.openArticle = openArticle;
+    window.showProjectDetail = showProjectDetail;
+    window.closeModal = closeModal;
+    window.navigateTo = navigateTo;
+    window.openVideo = openVideo;
+    window.closeVideoModal = closeVideoModal;
+
+    window.addEventListener('load', () => {
+      renderArticlesList();
+      renderTech();
+      renderAllProjects();
+      renderProjectsSwiper();
+      renderMediaSwiper();
+      renderVideos();
+      initSwipers();
+      handleHash();
+    });
+    window.addEventListener('hashchange', handleHash);
+  </script>
+</body>
+</html>
